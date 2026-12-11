@@ -24,6 +24,30 @@
           "value": "该猜想指定 Thue–Morse 二字母块替换不动点中一个三字母因子的极限密度。同一因子在经典 Thue–Morse 词中的频率为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence includes block zero. Prefixes shorter than three have no wholly contained occurrence. The Lean quotient at length zero does not affect the limit over growing prefixes.",
+        "correspondence": {
+          "conclusion": "The real count of the factor in a finite prefix, divided by prefix length, converges to one twelfth as the natural prefix length tends to infinity.",
+          "correspondence": "The three equations encode the table row by row. The seeded word exists and is unique, and the filter on the range of prefix length minus two gives exactly the fully contained starts.",
+          "definitions": "The Section 4 table acts on consecutive disjoint binary pairs from the start of the word. Each pair emits itself followed by the complement of its second letter.",
+          "hypotheses": "The letter function has Boolean values, starts with two zeros and obeys the three displayed recurrence equations for every natural block index.",
+          "reviewer": "site-review-9SOz6qbOtSMnOlApB8mwMqG5VkNwIGF_Fl4RQuyLq5c",
+          "scope": "The authors explicitly conjecture this first example value. The target selects that independent assertion. The same paragraph supplies two other values and discusses general existence, and Conjecture 4 concerns the single letter one.",
+          "source_statement": "Section 4, page 6 of arXiv version one gives one twelfth as the conjectured frequency of the factor of three consecutive zeros in the fixed point beginning with two zeros."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the proposition directly with natural indices, Boolean letters, finite counting and real convergence. No upstream theorem is needed to state it.",
+        "domains": "Letters are Boolean, indices and prefix lengths are natural, and both the numerator and denominator are real at division. Prefix starts are zero-based.",
+        "evidence": {
+          "audit_sha256": "d76f05240cf53fa6cf1f0f6735f40eb52542a48d7cfbd3a540e3c53f5d8bc6cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57ab777f51feddf99be3bc23ba1e2846b8b9492648bd3ba9276374fa9614a4af"
+        },
+        "nonvacuity": "The source exhibits the infinite fixed point. For each output index at least two, the recurrence reads a strictly earlier index, so the two initial letters determine a unique word.",
+        "preparer": "site-publication-fd3051dae63fb473e2538dd15ef37b7bf83070b3",
+        "reviewer": "site-review-9SOz6qbOtSMnOlApB8mwMqG5VkNwIGF_Fl4RQuyLq5c",
+        "source_sha256": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c",
+        "target_digest": "96075d85d68bd93f73d3cb2ccc2047e643b348e3470a3a250d80e488801faea6"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "fd3051dae63fb473e2538dd15ef37b7bf83070b3",
         "sha256": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96075d85d68bd93f73d3cb2ccc2047e643b348e3470a3a250d80e488801faea6"
     }
   }
