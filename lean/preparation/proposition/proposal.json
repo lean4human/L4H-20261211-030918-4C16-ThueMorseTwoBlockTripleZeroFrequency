@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the first arXiv version of the paper, the Thue–Morse two-block substitution is given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$",
+      "id": "substitution-table",
+      "lean_fragment": "    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = !(x (2 * n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point starting with $x_0=x_1=0$. The substitution acts on consecutive disjoint pairs starting at index zero. For every $n\\in\\mathbb{N}$, the fixed point satisfies",
+      "id": "seeded-fixed-point",
+      "lean_fragment": "  ∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point starting with $x_0=x_1=0$. The substitution acts on consecutive disjoint pairs starting at index zero. For every $n\\in\\mathbb{N}$, the fixed point satisfies\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$",
+      "id": "recurrence",
+      "lean_fragment": "    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = !(x (2 * n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nThe natural numbers include zero. The limit runs over all positive integer prefix lengths $N$. Count each starting position whose three letters lie in the prefix, including overlapping occurrences. The ratio is taken in $\\mathbb{R}$.",
+      "id": "prefix-factor-count",
+      "lean_fragment": "    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = false)).card : ℝ) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the factor $000$ have limiting frequency $1/12$ in $x$? The conjecture asserts\n$$\\lim_{N\\to\\infty}\\frac{\\#\\left\\{i\\in\\mathbb{N}\\mid i+2<N,\\ x_i=x_{i+1}=x_{i+2}=0\\right\\}}{N}=\\frac{1}{12}.$$",
+      "id": "frequency-limit",
+      "lean_fragment": "    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = false)).card : ℝ) /\n          (N : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd3051dae63fb473e2538dd15ef37b7bf83070b3",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the conjecture that the number of occurrences of three consecutive zeros per letter of a prefix tends to one twelfth in the fixed point beginning with two zeros. It counts every occurrence contained in the prefix, including overlaps.",
+      "credit": "Michel Dekking and Mike Keane proposed this precise frequency in Section Four of the first arXiv version of Two-block substitutions and morphic words, posted on February twenty-eighth, two thousand twenty-two. It is the first specific frequency proposed in the paragraph immediately before Conjecture Four.",
+      "motivation": "Dekking and Keane use frequencies of short factors to compare the Thue–Morse two-block fixed point with the classical Thue–Morse word. Three consecutive zeros never occur in the classical word.",
+      "statement": "In the first arXiv version of the paper, the Thue–Morse two-block substitution is given by\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite binary fixed point starting with $x_0=x_1=0$. The substitution acts on consecutive disjoint pairs starting at index zero. For every $n\\in\\mathbb{N}$, the fixed point satisfies\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\nDoes the factor $000$ have limiting frequency $1/12$ in $x$? The conjecture asserts\n$$\\lim_{N\\to\\infty}\\frac{\\#\\left\\{i\\in\\mathbb{N}\\mid i+2<N,\\ x_i=x_{i+1}=x_{i+2}=0\\right\\}}{N}=\\frac{1}{12}.$$",
+      "title": "Dekking–Keane conjecture on the frequency of three consecutive zeros"
+    },
+    "zh": {
+      "contribution": "本题登记以两个零开头的不动点中连续三个零的前缀出现频率趋于十二分之一的猜想。每次出现的三个字母须完整位于前缀内，重叠出现也分别计数。",
+      "credit": "Michel Dekking 与 Mike Keane 在二零二二年二月二十八日发布的论文第一版第四节明确提出这个频率。它是猜想四前一段列出的第一项具体频率。",
+      "motivation": "Dekking 与 Keane 用短因子的出现频率比较 Thue–Morse 二字母块替换的不动点与经典 Thue–Morse 词。经典词中不会出现连续三个零。",
+      "statement": "论文的 arXiv 第一版给出如下 Thue–Morse 二字母块替换。\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换的不动点，它是以 $x_0=x_1=0$ 开头的无限二元词。替换从下标零起作用于连续且不相交的字母对。对每个 $n\\in\\mathbb{N}$，该不动点满足\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\n因子 $000$ 在 $x$ 中的极限频率是否为 $1/12$？该猜想断言\n$$\\lim_{N\\to\\infty}\\frac{\\#\\left\\{i\\in\\mathbb{N}\\mid i+2<N,\\ x_i=x_{i+1}=x_{i+2}=0\\right\\}}{N}=\\frac{1}{12}.$$",
+      "title": "Dekking–Keane 关于连续三个零出现频率的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030918-4C16-ThueMorseTwoBlockTripleZeroFrequency",
+  "review_scope": {
+    "boundary_cases": "The recurrence includes block zero. Prefixes shorter than three have no wholly contained occurrence. The Lean quotient at length zero does not affect the limit over growing prefixes.",
+    "correspondence": {
+      "conclusion": "The real count of the factor in a finite prefix, divided by prefix length, converges to one twelfth as the natural prefix length tends to infinity.",
+      "correspondence": "The three equations encode the table row by row. The seeded word exists and is unique, and the filter on the range of prefix length minus two gives exactly the fully contained starts.",
+      "definitions": "The Section 4 table acts on consecutive disjoint binary pairs from the start of the word. Each pair emits itself followed by the complement of its second letter.",
+      "hypotheses": "The letter function has Boolean values, starts with two zeros and obeys the three displayed recurrence equations for every natural block index.",
+      "reviewer": "site-review-9SOz6qbOtSMnOlApB8mwMqG5VkNwIGF_Fl4RQuyLq5c",
+      "scope": "The authors explicitly conjecture this first example value. The target selects that independent assertion. The same paragraph supplies two other values and discusses general existence, and Conjecture 4 concerns the single letter one.",
+      "source_statement": "Section 4, page 6 of arXiv version one gives one twelfth as the conjectured frequency of the factor of three consecutive zeros in the fixed point beginning with two zeros."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the proposition directly with natural indices, Boolean letters, finite counting and real convergence. No upstream theorem is needed to state it.",
+    "domains": "Letters are Boolean, indices and prefix lengths are natural, and both the numerator and denominator are real at division. Prefix starts are zero-based.",
+    "nonvacuity": "The source exhibits the infinite fixed point. For each output index at least two, the recurrence reads a strictly earlier index, so the two initial letters determine a unique word.",
+    "preparer": "site-publication-fd3051dae63fb473e2538dd15ef37b7bf83070b3",
+    "reviewer": "site-review-9SOz6qbOtSMnOlApB8mwMqG5VkNwIGF_Fl4RQuyLq5c",
+    "source_sha256": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c",
+    "target_digest": "96075d85d68bd93f73d3cb2ccc2047e643b348e3470a3a250d80e488801faea6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "First arXiv version, Section 4, page 6, first specific frequency in the paragraph immediately before Conjecture 4. Page 5 defines the substitution and the fixed point.",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane explicitly propose this exact frequency in the first arXiv version of their paper. Michel Dekking 与 Mike Keane 在论文的 arXiv 第一版中明确提出这一频率猜想。",
+    "revision": "fd3051dae63fb473e2538dd15ef37b7bf83070b3",
+    "sha256": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c"
+  },
+  "source_digest": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c",
+  "sources": {
+    "README.md": {
+      "sha256": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →\n    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = !(x (2 * n + 1))) →\n    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = false)).card : ℝ) /\n          (N : ℝ))\n      Filter.atTop (nhds (1 / 12 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "96075d85d68bd93f73d3cb2ccc2047e643b348e3470a3a250d80e488801faea6"
+  },
+  "target_id": "proposition"
+}

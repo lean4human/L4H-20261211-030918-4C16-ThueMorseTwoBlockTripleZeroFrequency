@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first input pair starts at index zero and occupies indices zero and one. All four table rows emit exactly three letters, so the output indices form consecutive triples.",
+      "clause": "substitution-table",
+      "conclusion": "Concatenating the three outputs over all input pairs yields the substituted word. Equality at all three positions of every output block expresses the fixed-point constraint used by the limit assertion.",
+      "definitions": "Each row maps the input pair to the first input letter, the second input letter, and the complement of the second. Boolean false and true encode zero and one, so Boolean negation encodes this complement.",
+      "dependencies": "This correspondence uses the pair action in Section 1 and the four rows in Section 4. The Lean fragment expresses the same table directly by Boolean coordinates.",
+      "hypotheses": "The table belongs to the first arXiv version. In the target it constrains the word through equalities at the three output positions for each input pair.",
+      "nonvacuity": "The initial pair of two zeros occurs among the table rows and gives the compatible initial output of two zeros followed by one. The paper exhibits the infinite fixed point with this seed.",
+      "quantifiers": "The input alphabet has two letters and the four listed rows exhaust all consecutive disjoint input pairs. The Lean recurrence imposes the corresponding output triple at each natural block index.",
+      "scope_and_credit": "The table is from Dekking and Keane, Section 4, page 5 of the first arXiv version. It specifies the word for the conjecture stated on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed covers both initial indices. At block index zero, the first two recurrence equations are identities and the third fixes the second successor index to one.",
+      "clause": "seeded-fixed-point",
+      "conclusion": "The subsequent frequency assertion is conditional on those seed equations and on the fixed-point recurrence. This instantiates the assertion at the fixed point named by the authors.",
+      "definitions": "The infinite binary word is represented by its zero-based letter function. The two occurrences of false in the seed encode the displayed initial letters of the source word.",
+      "dependencies": "Identifying the Lean word with the source word uses the binary encoding, the two initial values and all three recurrence equations. The target imports Mathlib.",
+      "hypotheses": "The two implications require the letters at indices zero and one to be zero. The recurrence further restricts the quantified letter function to the fixed point.",
+      "nonvacuity": "The source constructs the fixed point on page 5. Every subsequent letter can also be defined from strictly earlier letters by splitting its index into a quotient and remainder on division by three.",
+      "quantifiers": "Lean quantifies over functions from the natural numbers to the Booleans. The two initial equalities and the following recurrence restrict the assertion to the unique word with the stated seed.",
+      "scope_and_credit": "Dekking and Keane name this specific fixed point on page 5. The page 6 frequency assertion under review concerns that word with the two-zero seed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the copying equations impose no new restriction and the complement equation determines the letter at index two. At every positive block index each referenced input precedes its output.",
+      "clause": "recurrence",
+      "conclusion": "Each of the displayed recurrences is preserved with its original indices and direction. Grouping the three equalities under one antecedent preserves the constraint on every block.",
+      "definitions": "The input indices are twice the block index and its successor. The output indices are three times the block index and its next two successors, with negation applied to the second input letter in the final equation.",
+      "dependencies": "The table and action on consecutive disjoint pairs supply the three equations. Lean uses natural index arithmetic, Boolean equality and Boolean negation.",
+      "hypotheses": "The recurrence is an antecedent in the Lean proposition. Together with the initial letters, it states exactly that the letter function is fixed by the stated pair substitution.",
+      "nonvacuity": "With the initial two letters prescribed, recursion on the output index constructs a word satisfying the equations. The same strict decrease proves uniqueness by induction.",
+      "quantifiers": "The three equations are conjoined under a single universal quantifier over natural block indices, including zero. Every output position has one of the three residues.",
+      "scope_and_credit": "The three equations are those printed in Section 4, page 5 of the first arXiv version. They identify the object for the separate frequency conjecture on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive prefixes of length one or two have empty ranges and zero counts. At length zero, the finite count and the totalized Lean quotient give an irrelevant initial value for the limit.",
+      "clause": "prefix-factor-count",
+      "conclusion": "The cardinality counts each valid start once. Casting that cardinality and the prefix length to the reals before division yields the occurrence count per prefix letter.",
+      "definitions": "The range of the natural prefix length minus two consists exactly of the indices whose second successor is strictly below that length. The filter tests the three consecutive letters for Boolean false.",
+      "dependencies": "This encoding uses Finset range, filter and cardinality over natural indices and division in the reals. Pair alignment belongs to the substitution and places no extra condition on the factor count.",
+      "hypotheses": "Every counted occurrence must lie wholly in the specified prefix. The domain and letter predicate implement that local condition at each index, including when occurrences overlap.",
+      "nonvacuity": "The source fixed point supplies a letter at every natural index, so each finite prefix gives a well-defined finite count. Every positive prefix length supplies a positive real denominator.",
+      "quantifiers": "For each natural prefix length, the filter counts every natural starting index with three available letters. There is no restriction to disjoint starting positions or to a subsequence of lengths.",
+      "scope_and_credit": "The authors conjecture the frequency of the length-three word of zeros. The frozen manuscript spells out the usual prefix frequency and the comparison on page 6 confirms the object counted is a factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra value of the Lean sequence at prefix length zero cannot influence convergence at infinity. The prefix cutoff discards occurrences that would cross the right edge.",
+      "clause": "frequency-limit",
+      "conclusion": "Real convergence to one twelfth is precisely existence of the prefix frequency with the value stated by the authors. The target takes the affirmative direction of that conjecture.",
+      "definitions": "The real-valued sequence is the count of wholly contained three-zero factors divided by prefix length. The limit target is the real number one twelfth.",
+      "dependencies": "The limit uses the standard real neighborhood filter and the atTop filter on the natural numbers. Its definition uses the same counting sequence at every prefix length.",
+      "hypotheses": "The limit is asserted for any Boolean word that satisfies both seed equalities and every recurrence equation. Existence and uniqueness identify its application with the fixed point in the paper.",
+      "nonvacuity": "The fixed-point constraints are simultaneously realized by the infinite word constructed in the source. The limit obligation is therefore substantive for that word.",
+      "quantifiers": "The atTop limit ranges over all sufficiently large natural prefix lengths. This gives the same filter limit as using only positive prefix lengths, since positivity holds eventually.",
+      "scope_and_credit": "Dekking and Keane explicitly state this value in the first arXiv version on page 6. The other two example values, general existence claim and numbered one-letter conjecture have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57ab777f51feddf99be3bc23ba1e2846b8b9492648bd3ba9276374fa9614a4af",
+  "repository": "lean4human/L4H-20261211-030918-4C16-ThueMorseTwoBlockTripleZeroFrequency",
+  "reviewer_operation": "site-review-9SOz6qbOtSMnOlApB8mwMqG5VkNwIGF_Fl4RQuyLq5c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 5 provides the v1 table, the two-zero seed and the three exact recurrences, with the disjoint-pair convention defined on page 1. Page 6 explicitly proposes the value one twelfth for the factor of three zeros. The target includes every condition for the fixed point and the entire assertion that the real prefix frequency exists and equals that value. The count includes every occurrence whose three letters lie in the prefix. The other proposed frequencies and the general existence claim are distinct assertions and lie outside the selected target.",
+  "source_digest": "9cf00261b21c72e8f13fbb71c966a4d21424159867caf513ad0985c2e396ee6c",
+  "target_id": "proposition"
+}
